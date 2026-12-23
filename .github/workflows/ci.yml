@@ -1,13 +1,11 @@
 name: CI
 on:
-  push:
-    branches: [main]
   pull_request:
 permissions:
   contents: read
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 jobs:
   python:
     runs-on: ubuntu-latest
