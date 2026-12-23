@@ -1,0 +1,52 @@
+[project]
+name = "glyph-skeleton"
+version = "0.1.0"
+description = "Extract medial skeletons, planar topology graphs, and style-tolerant similarity scores from font glyphs and SVG paths"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "mkpoli" }]
+dependencies = [
+    "fonttools>=4.60",
+    "numpy>=2.1",
+    "typer>=0.15",
+]
+
+[project.urls]
+Repository = "https://github.com/mkpoli/glyph-skeleton"
+
+[project.scripts]
+glyph-skeleton = "glyph_skeleton.cli:app"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15",
+    "pytest>=8",
+    "ruff>=0.11",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/glyph_skeleton"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+files = ["src", "tests"]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["fontTools.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
